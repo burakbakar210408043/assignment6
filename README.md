@@ -1,16 +1,32 @@
-# React + Vite
+# Assignment 6 - Post Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Student Name:** Burak Bakar
+**Student Number:** 210408043
+**Deadline:** 06.01.2026
 
-Currently, two official plugins are available:
+## About the Project
+This project is a Post Dashboard application developed to reinforce React fundamentals, specifically `useEffect` and `useReducer`. The application fetches data asynchronously from an external API (JSONPlaceholder), manages loading and error states, and allows users to filter posts.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## File Organization
+The project is structured according to the Separation of Concerns principle:
 
-## React Compiler
+- `/src/api/postsApi.js`: Handles data fetching logic only; contains no UI.
+- `/src/reducer/postsReducer.js`: Manages the application state (Loading, Error, Data) using `useReducer`.
+- `/src/components/`: Contains "dumb" components (presentational only).
+  - `Post.jsx`: Design for a single post card.
+  - `PostList.jsx`: Renders the list of posts.
+  - `FilterForm.jsx`: Input field for search/filtering.
+- `/src/App.jsx`: The main orchestrator component where logic and UI come together.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Challenges Faced
+During the development of this project, I gained experience in the following areas:
+1. **State Management:** While replacing `useState` with `useReducer` seemed complex at first, it made managing loading, error, and success states much cleaner and easier.
+2. **Derived State:** I learned that instead of storing filtered results in a separate state, calculating them during render (Derived State) is the correct approach for React performance and data consistency.
+3. **Cleanup:** I implemented a cleanup function within `useEffect` to prevent memory leaks if the component unmounts during an asynchronous operation.
 
-## Expanding the ESLint configuration
+## Setup and Execution
+To run this project locally:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Install dependencies:
+   ```bash
+   npm install
